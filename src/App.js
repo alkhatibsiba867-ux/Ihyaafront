@@ -1001,7 +1001,7 @@ suggestionText: {
   textAlign: 'center',
   width: '100%',
   padding: '40px',
-  backgroundColor: 'rgba(0,0,0,0.4)',
+  backgroundColor: 'rgba(0,0,0,0.3)',
   borderRadius: '20px',
   },
 };
