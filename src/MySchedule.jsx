@@ -59,13 +59,14 @@ const MySchedule = () => {
         <div
           style={{
             display: 'inline-block',
-            border: '2.5px solid #333',
-            borderRadius: '25px',
-            padding: '10px 40px',
+            border: '2.5px ',
+            borderRadius: '50px',
+            padding: '30px 50px',
             fontSize: '26px',
             fontWeight: 'bold',
             color: '#222',
-            backgroundColor: 'rgba(255,255,255,0.6)',
+
+            backgroundColor:  "#E7D89F",
           }}
         >
           جدول فعالياتي

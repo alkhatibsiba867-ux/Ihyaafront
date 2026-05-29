@@ -16,11 +16,30 @@ const Favorites = () => {
         <ArrowRight size={16} /> رجوع
       </button>
 
-      <div style={{ textAlign: 'center', marginBottom: '35px', marginTop: '10px' }}>
-        <div style={{ display: 'inline-block', border: '2.5px solid #333', borderRadius: '25px', padding: '10px 40px', fontSize: '26px', fontWeight: 'bold', color: '#222', backgroundColor: 'rgba(255,255,255,0.6)' }}>
+     
+           <div
+        style={{
+          textAlign: 'center',
+          marginBottom: '35px',
+          marginTop: '10px',
+        }}
+      >
+        <div
+          style={{
+            display: 'inline-block',
+            border: '2.5px ',
+            borderRadius: '50px',
+            padding: '30px 50px',
+            fontSize: '26px',
+            fontWeight: 'bold',
+            color: '#222',
+
+            backgroundColor:  "#E7D89F",
+          }}
+        >
           كتبي المفضلة
         </div>
-      </div>
+    </div>
 
       {favorites.length === 0 ? (
         <div style={{ textAlign: 'center', fontSize: '20px', color: '#666', marginTop: '60px' }}>
