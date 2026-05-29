@@ -5,26 +5,21 @@ import {
   Lock,
   Bell,
   BookOpen,
-  MessageSquare,
-  ArrowRight,
+  MailCheck,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 const Settings = () => {
-  const navigate = useNavigate();
-
-  const colors = {
-    darkGreen: "#556B2F",
-    beige: "#EADFBF",
-    gold: "#D6B85A",
-    red: "#B64040",
-  };
-
   const [notifications, setNotifications] = useState({
     events: true,
     books: true,
     mail: true,
   });
+
+  const colors = {
+    green: "#556B16",
+    beige: "#E7D89F",
+    red: "#D97770",
+  };
 
   const toggleNotification = (key) => {
     setNotifications((prev) => ({
@@ -33,97 +28,136 @@ const Settings = () => {
     }));
   };
 
-  // Toggle Component
-  const Toggle = ({ isOn, onToggle }) => (
+  // Toggle
+  const Toggle = ({ active, onClick }) => (
+  <div
+    onClick={onClick}
+    style={{
+      width: "50px",
+      height: "28px",
+      borderRadius: "30px",
+      background: active ? colors.green : "#ccc",  // ← أخضر لما شغال، رمادي لما مطفي
+      position: "relative",
+      cursor: "pointer",
+      transition: "0.3s",
+    }}
+  >
     <div
-      onClick={onToggle}
       style={{
-        width: "52px",
-        height: "28px",
-        backgroundColor: isOn ? colors.darkGreen : "#cfcfcf",
-        borderRadius: "20px",
-        position: "relative",
-        cursor: "pointer",
+        width: "21px",
+        height: "21px",
+        borderRadius: "50%",
+        background: "#fff",
+        position: "absolute",
+        top: "3.5px",
+        left: active ? "25px" : "4px",
         transition: "0.3s",
       }}
-    >
-      <div
-        style={{
-          width: "22px",
-          height: "22px",
-          backgroundColor: "#fff",
-          borderRadius: "50%",
-          position: "absolute",
-          top: "3px",
-          left: isOn ? "27px" : "3px",
-          transition: "0.3s",
-          boxShadow: "0 2px 5px rgba(0,0,0,0.2)",
-        }}
-      />
-    </div>
-  );
-
-  // Setting Row Component
-  const SettingRow = ({
-  title,
-  icon,
-  buttonText,
-}) => (
+    />
+  </div>
+);
+const SettingRow = ({ title, icon, buttonText }) => (
   <div
     style={{
       display: "flex",
+      flexDirection: "row",
       alignItems: "center",
-      backgroundColor: colors.beige,
-      borderRadius: "12px",
-      overflow: "hidden",
-      height: "52px",
-      boxShadow: "0 2px 6px rgba(0,0,0,0.08)",
+      marginBottom: "35px",
+      width: "900px",
+      height: "60px",
+      marginInline: "auto",
     }}
   >
-    {/* Right Side - Title */}
-  
+    {/* Right Beige */}
+    <div
+      style={{
+        width: "260px",
+        background: colors.beige,
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-start",
+        gap: "10px",
+        paddingRight: "20px",
+        fontSize: "22px",
+        fontWeight: "600",
+        color: "#111",
+      }}
+    >
+      <span>{title}</span>
+      {icon}
+    </div>
+
+    {/* Left Green */}
 <div
   style={{
-    width: "170px",
+    width: "500px",
+    height: "100%",
+    background: colors.green,
     display: "flex",
     alignItems: "center",
-    justifyContent: "flex-start",
-    gap: "8px",
-    fontWeight: "bold",
-    color: "#333",
-    fontSize: "15px",
-    paddingRight: "15px",
+    justifyContent: "flex-end",  // ← كانت flex-start
+    paddingLeft: "12px",
   }}
 >
-  {title}
-  {icon}
-</div>
-  
-    
- 
-
-    {/* Left Side Button */}
-    <button
-  style={{
-    width: "110px",
-    height: "100%",
-    border: "none",
-    backgroundColor: colors.gold,
-    color: "#fff",
-    fontWeight: "bold",
-    fontSize: "16px",
-    cursor: "pointer",
-   marginleft: 0,
-   marginRight: 'auto',
-  }}
->
-  {buttonText}
-</button>
+      <button
+        style={{
+          border: "none",
+          background: colors.beige,
+          borderRadius: "40px",
+          padding: "9px 42px",
+          fontSize: "18px",
+          fontWeight: "700",
+          cursor: "pointer",
+          fontFamily: "Cairo",
+          color: "#222",
+        }}
+      >
+        {buttonText}
+      </button>
+    </div>
   </div>
 );
 
+  // Notification Row
+  const NotificationRow = ({ title, icon, active, onClick }) => (
+    <div
+      style={{
+        width: "780",
+        marginlnline:"auto",
+        height: "60px",
+        background: colors.beige,
+        display: "flex",
+    flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 14px",
+        marginBottom: "24px",
+      }}
+    >
+      {/* Text */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          fontSize: "22px",
+          fontWeight: "600",
+          color: "#111",
+        }}
+      >
+        {title}
+        {icon}
+      </div>
+
+      {/* Toggle */}
+      <Toggle active={active} onClick={onClick} />
+    </div>
+  );
+
   return (
     <div
+      dir="rtl"
       style={{
         minHeight: "100vh",
       
@@ -138,247 +172,139 @@ const Settings = () => {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "url('https://i.imgur.com/YOUR_IMAGE.png')",
-          backgroundSize: "cover",
+            "url('https://i.imgur.com/qz7m6Gk.png')",
+          backgroundSize: "contain",
+          backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
-          opacity: 0.12,
-          zIndex: 0,
+          opacity: 0,
         }}
       />
 
-      {/* Content */}
+      {/* Main */}
       <div
         style={{
           position: "relative",
-          zIndex: 1,
-          padding: "25px 18px",
-          maxWidth: "420px",
+          zIndex: 2,
+        maxWidth: "780px",
           margin: "0 auto",
+          padding: "60px 40px",
         }}
       >
-        {/* Top Bar */}
+        {/* Title */}
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "20px",
+            justifyContent: "center",
+            marginBottom: "90px",
           }}
         >
-          <button
-            onClick={() => navigate("/profile")}
+          <div
             style={{
-              border: "none",
-              background: "transparent",
-              cursor: "pointer",
-              color: colors.darkGreen,
-            }}
-          >
-            <ArrowRight size={26} />
-          </button>
-
-          <h2
-            style={{
-              backgroundColor: "#EFE2B7",
-              padding: "10px 40px",
-              borderRadius: "25px",
-              border: `2px solid ${colors.darkGreen}`,
-              fontSize: "28px",
-              margin: 0,
-              color: "#222",
-              fontWeight: "bold",
+              background: colors.beige,
+              border: `2px solid ${colors.green}`,
+              borderRadius: "45px",
+              padding: "14px 100px",
+              fontSize: "48px",
+              fontWeight: "700",
+              color: "#111",
             }}
           >
             الإعدادات
-          </h2>
-
-          <div style={{ width: "26px" }} />
+          </div>
         </div>
 
         {/* Settings Rows */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "18px",
-          }}
-        >
-          <SettingRow
-            title="اسم المستخدم"
-            buttonText="تعديل"
-            icon={<User size={18} color={colors.darkGreen} />}
-          />
+        <SettingRow
+          title="اسم المستخدم"
+          icon={<User size={22} color="#6D7B34" />}
+          buttonText="تعديل"
+        />
 
-          <SettingRow
-            title="البريد الإلكتروني"
-            buttonText="تغيير"
-            icon={<Mail size={18} color={colors.darkGreen} />}
-          />
+        <SettingRow
+          title="البريد الإلكتروني"
+          icon={<Mail size={22} color="#6D7B34" />}
+          buttonText="تغيير"
+        />
 
-          <SettingRow
-            title="كلمة المرور"
-            buttonText="تغيير"
-            icon={<Lock size={18} color={colors.darkGreen} />}
-          />
-        </div>
+        <SettingRow
+          title="كلمة المرور"
+          icon={<Lock size={22} color="#6D7B34" />}
+          buttonText="تغيير"
+        />
 
         {/* Notifications */}
-        <div style={{ marginTop: "40px" }}>
-          <h3
+        <div style={{ marginTop: "90px" }}>
+          <h2
             style={{
               textAlign: "right",
-              marginBottom: "18px",
-              fontSize: "30px",
-              color: "#222",
+              fontSize: "48px",
+              marginBottom: "35px",
+              color: "#111",
             }}
           >
             الإشعارات
-          </h3>
+          </h2>
 
-          {/* Event */}
-          <div
-            style={{
-              backgroundColor: colors.beige,
-              borderRadius: "10px",
-              padding: "12px 16px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              marginBottom: "15px",
-            }}
-          >
-            <Toggle
-              isOn={notifications.events}
-              onToggle={() => toggleNotification("events")}
-            />
+          <NotificationRow
+            title="إشعارات الفعاليات"
+            icon={<Bell size={22} color="#C89B1B" />}
+            active={notifications.events}
+            onClick={() => toggleNotification("events")}
+          />
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                fontWeight: "bold",
-              }}
-            >
-              إشعارات الفعاليات
-              <Bell size={18} color={colors.darkGreen} />
-            </div>
-          </div>
+          <NotificationRow
+            title="إشعارات الكتب الجديدة"
+            icon={<BookOpen size={22} color="#5E7B2C" />}
+            active={notifications.books}
+            onClick={() => toggleNotification("books")}
+          />
 
-          {/* Books */}
-<div
-  style={{
-    backgroundColor: colors.beige,
-    borderRadius: "10px",
-    padding: "12px 16px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: "15px",
-  }}
->
-  {/* النص + الأيقونة (يمين) */}
-  <div
-    style={{
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-      fontWeight: "bold",
-    }}
-  >
-    إشعارات الكتب الجديدة
-    <BookOpen size={18} color={colors.darkGreen} />
-  </div>
-
-  {/* الزر (يسار) */}
-  <Toggle
-    isOn={notifications.books}
-    onToggle={() => toggleNotification("books")}
-  />
-</div>      
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                fontWeight: "bold",
-              }}
-            >
-              إشعارات الكتب الجديدة
-              <BookOpen size={18} color={colors.darkGreen} />
-            </div>
-          </div>
-
-          {/* Mail */}
-          <div
-            style={{
-              backgroundColor: colors.beige,
-              borderRadius: "10px",
-              padding: "12px 16px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Toggle
-              isOn={notifications.mail}
-              onToggle={() => toggleNotification("mail")}
-            />
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                fontWeight: "bold",
-              }}
-            >
-              إشعارات البريد
-              <MessageSquare size={18} color={colors.darkGreen} />
-            </div>
-          </div>
+          <NotificationRow
+            title="إشعارات البريد"
+            icon={<MailCheck size={22} color="#5E7B2C" />}
+            active={notifications.mail}
+            onClick={() => toggleNotification("mail")}
+          />
         </div>
 
         {/* Account */}
         <div
-          style={{
-            marginTop: "40px",
-            textAlign: "right",
-          }}
-        >
-          <h3
-            style={{
-              fontSize: "30px",
-              marginBottom: "20px",
-              color: "#222",
-            }}
-          >
-            الحساب
-          </h3>
+  style={{
+    marginTop: "90px",
+  }}
+>
+  <h2
+    style={{
+      fontSize: "48px",
+      marginBottom: "25px",
+      color: "#111",
+      textAlign: "right",  // ← العنوان على اليمين
+    }}
+  >
+    الحساب
+  </h2>
 
-          <button
-            style={{
-              backgroundColor: colors.red,
-              border: "none",
-              borderRadius: "20px",
-              padding: "8px 22px",
-              color: "#fff",
-              fontWeight: "bold",
-              cursor: "pointer",
-              fontSize: "14px",
-              marginLeft: 0,
-              marginRight: "auto",
-            }}
-          >
-            تسجيل الخروج
-          </button>
-        </div>
+  <div style={{ display: "flex", justifyContent: "flex-end" }}> 
+    <button
+      style={{
+        background: colors.red,
+        border: "1px solid #8E3A35",
+        borderRadius: "40px",
+        padding: "12px 38px",
+        fontSize: "20px",
+        fontWeight: "600",
+        cursor: "pointer",
+        fontFamily: "Cairo",
+        color: "#111",
+      }}
+    >
+   تسجيل الخروج 🚪
+    </button>
+  </div>
+</div>
+</div>
+</div>
 
-        {/* Bottom Books */}
-       
-      </div>
-  
   );
 };
 
