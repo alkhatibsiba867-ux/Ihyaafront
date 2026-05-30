@@ -1,10 +1,15 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
-import backgroundImage from "./assets/bng.png";
-import { FavoritesProvider } from "./FavoritesContext";
-import { AuthProvider } from "./AutherContext"; // جديد
+import "./App.css";
+import { FaUserCircle } from "react-icons/fa";
+import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
-import { FaUserCircle, FaSearch } from "react-icons/fa";
+import logo from './assets/logo.png';
+
+import { FaBell } from "react-icons/fa";
+
+import { FavoritesProvider } from "./FavoritesContext";
+import { AuthProvider } from "./AutherContext";
 
 import Schedule from "./Schedule";
 import Publishers from "./Publishers";
@@ -14,67 +19,64 @@ import Profile from "./Profile";
 import Favorites from "./Favorites";
 import MySchedule from "./MySchedule";
 import Settings from "./Settings";
+import Home from "./Home";
+import Map from "./Map";
+import Search from "./Search"; // أضف هذا السطر
 
-const HomePlaceholder = () => (
-  <div style={styles.placeholderPage}>
-    📚 أهلاً بك في الصفحة الرئيسية لمعرض إحياء
-  </div>
-);
+const Navbar = () => {
+  const navigate = useNavigate();
 
-const MapPlaceholder = () => (
-  <div style={styles.placeholderPage}>
-    🗺 خريطة أجنحة المعرض (قيد الإنشاء)
-  </div>
-);
+  return (
+    <nav className="navbar">
+      <div className="logo-section">
+        <img src={logo} alt="احياء" className="main-logo" />
+        <div className="bell">
+          <FaBell />
+        </div>
+      </div>
+
+      <ul className="nav-links">
+        <li><Link to="/">الصفحة الرئيسية</Link></li>
+        <li><Link to="/books">الكتب</Link></li>
+        <li><Link to="/events">الفعاليات</Link></li>
+        <li><Link to="/publishers">دور النشر</Link></li>
+        <li><Link to="/map">خريطة المعرض</Link></li>
+      </ul>
+
+      <div className="nav-left">
+        <Link to="/profile">
+          <FaUserCircle size={40} color="#43542E" />
+        </Link>
+
+        <Link to="/login">
+          <button className="login-button">
+            تسجيل الدخول
+          </button>
+        </Link>
+
+        {/* زر البحث */}
+        <button
+          className="search-button"
+          onClick={() => navigate('/search')}
+        >
+          بحث
+        </button>
+      </div>
+    </nav>
+  );
+};
 
 const App = () => {
-  const linkStyle = ({ isActive }) => ({
-    textDecoration: "none",
-    color: isActive ? "#2E3B1E" : "#4A4A4A",
-    fontWeight: isActive ? "bold" : "500",
-    fontSize: "18px",
-    transition: "0.2s",
-  });
-
   return (
     <AuthProvider>
       <FavoritesProvider>
         <Router>
-          <div style={styles.container} dir="rtl">
-            <nav style={styles.navbar}>
-              <div style={styles.rightSection}>
-                <div style={styles.logoContainer}>
-                  <span style={styles.logoIcon}>📚</span>
-                  <span style={styles.logoText}>إحياء</span>
-                </div>
-                <div style={styles.linksContainer}>
-                  <NavLink to="/" style={linkStyle}>الصفحة الرئيسية</NavLink>
-                  <NavLink to="/books" style={linkStyle}>الكتب</NavLink>
-                  <NavLink to="/events" style={linkStyle}>الفعاليات</NavLink>
-                  <NavLink to="/publishers" style={linkStyle}>دور النشر</NavLink>
-                  <NavLink to="/map" style={linkStyle}>خريطة المعرض</NavLink>
-                </div>
-              </div>
-              <div style={styles.darkGreenCapsule}>
-                <FaSearch color="#fff" />
-                <NavLink
-                  to="/login"
-                  style={({ isActive }) => ({
-                    color: isActive ? "#A3B882" : "#fff",
-                    textDecoration: "none",
-                    fontSize: "16px",
-                  })}
-                >
-                  تسجيل الدخول
-                </NavLink>
-                <NavLink to="/profile" style={styles.profileIconWrapper}>
-                  <FaUserCircle size={32} color="#fff" />
-                </NavLink>
-              </div>
-            </nav>
-            <div style={styles.contentArea}>
+          <div className="app-container" dir="rtl">
+            <Navbar />
+
+            <div className="content-area">
               <Routes>
-                <Route path="/" element={<HomePlaceholder />} />
+                <Route path="/" element={<Home />} />
                 <Route path="/books" element={<Books />} />
                 <Route path="/events" element={<Schedule />} />
                 <Route path="/publishers" element={<Publishers />} />
@@ -83,9 +85,11 @@ const App = () => {
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/schedule" element={<MySchedule />} />
                 <Route path="/settings" element={<Settings />} />
-                <Route path="/map" element={<MapPlaceholder />} />
+                <Route path="/map" element={<Map />} />
+                <Route path="/search" element={<Search />} />
               </Routes>
             </div>
+
           </div>
         </Router>
       </FavoritesProvider>
@@ -94,71 +98,3 @@ const App = () => {
 };
 
 export default App;
-
-const styles = {
-  container: {
-    direction: "rtl",
-    fontFamily: "Arial, sans-serif",
-    backgroundImage: `url(${backgroundImage})`,
-    backgroundSize: "100% 100%",
-    backgroundPosition: "center",
-    backgroundAttachment: "fixed",
-    backgroundRepeat: "no-repeat",
-    minHeight: "100vh",
-    width: "100%",display: "flex",
-    flexDirection: "column",
-  },
-  navbar: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "15px 40px",
-    backgroundColor: "#E2EBD5",
-    borderBottom: "1px solid #cedaba",
-    height: "85px",
-    boxSizing: "border-box",
-  },
-  rightSection: {
-    display: "flex",
-    alignItems: "center",
-    gap: "60px",
-  },
-  logoContainer: {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-  },
-  logoIcon: { fontSize: "28px" },
-  logoText: {
-    fontSize: "32px",
-    fontWeight: "bold",
-    color: "#2E3B1E",
-  },
-  linksContainer: {
-    display: "flex",
-    gap: "35px",
-  },
-  darkGreenCapsule: {
-    display: "flex",
-    alignItems: "center",
-    backgroundColor: "#43542E",
-    borderRadius: "50px",
-    padding: "6px 20px",
-    gap: "15px",
-    height: "48px",
-  },
-  profileIconWrapper: {
-    display: "flex",
-    alignItems: "center",
-    borderRight: "1px solid #5a6e43",
-    paddingRight: "10px",
-  },
-  contentArea: { padding: "40px" },
-  placeholderPage: {
-    textAlign: "center",
-    fontSize: "26px",
-    marginTop: "100px",
-    color: "#666",
-    fontWeight: "500",
-  },
-};

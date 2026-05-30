@@ -8,7 +8,7 @@ const Favorites = () => {
   const { favorites, removeFavorite } = useFavorites();
 
   return (
-    <div style={{ minHeight: '100vh', direction: 'rtl', fontFamily: 'Arial, sans-serif', padding: '30px 20px', position: 'relative' }}>
+    <div style={{ minHeight: '100vh', direction: 'rtl', fontFamily: 'Arial, sans-serif', padding: '30px 20px', position: 'relative', background: 'transparent' /* ✅ يظهر bng.png */ }}>
       <button
         onClick={() => navigate('/profile')}
         style={{ position: 'absolute', top: '20px', left: '20px', backgroundColor: 'transparent', border: '2px solid #5A6E3F', borderRadius: '8px', padding: '6px 12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', color: '#5A6E3F', fontWeight: 'bold' }}
@@ -16,30 +16,11 @@ const Favorites = () => {
         <ArrowRight size={16} /> رجوع
       </button>
 
-     
-           <div
-        style={{
-          textAlign: 'center',
-          marginBottom: '35px',
-          marginTop: '10px',
-        }}
-      >
-        <div
-          style={{
-            display: 'inline-block',
-            border: '2.5px ',
-            borderRadius: '50px',
-            padding: '30px 50px',
-            fontSize: '26px',
-            fontWeight: 'bold',
-            color: '#222',
-
-            backgroundColor:  "#E7D89F",
-          }}
-        >
+      <div style={{ textAlign: 'center', marginBottom: '35px', marginTop: '10px' }}>
+        <div style={{ display: 'inline-block', border: '2.5px ', borderRadius: '50px', padding: '30px 50px', fontSize: '26px', fontWeight: 'bold', color: '#222', backgroundColor: "#E7D89F" }}>
           كتبي المفضلة
         </div>
-    </div>
+      </div>
 
       {favorites.length === 0 ? (
         <div style={{ textAlign: 'center', fontSize: '20px', color: '#666', marginTop: '60px' }}>
