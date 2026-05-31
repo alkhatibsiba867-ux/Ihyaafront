@@ -22,7 +22,7 @@ import Settings from "./Settings";
 import Home from "./Home";
 import Map from "./Map";
 import Search from "./Search"; // أضف هذا السطر
-
+import Notifications from "./Notifications";
 const Navbar = () => {
   const navigate = useNavigate();
 
@@ -30,9 +30,9 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="logo-section">
         <img src={logo} alt="احياء" className="main-logo" />
-        <div className="bell">
-          <FaBell />
-        </div>
+       <Link to="/notifications" className="bell">
+  <FaBell />
+</Link>
       </div>
 
       <ul className="nav-links">
@@ -87,6 +87,7 @@ const App = () => {
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/map" element={<Map />} />
                 <Route path="/search" element={<Search />} />
+                <Route path="/notifications" element={<Notifications />} />
               </Routes>
             </div>
 
